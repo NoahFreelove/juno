@@ -1,0 +1,55 @@
+[package]
+name = "juno"
+version = "0.1.0"
+description = "Keyboard-first local HTTP client"
+authors = []
+edition = "2024"
+rust-version = "1.85"
+
+[lib]
+name = "juno_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "juno"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["devtools"] }
+tauri-plugin-fs = "2"
+tauri-plugin-store = "2.4"
+
+reqwest = { version = "0.13", default-features = false, features = [
+    "json",
+    "multipart",
+    "form",
+    "stream",
+    "gzip",
+    "deflate",
+    "brotli",
+    "http2",
+    "rustls",
+    "charset",
+] }
+
+base64 = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+tempfile = "3"
+dirs = "6"
+uuid = { version = "1", features = ["v4"] }
+time = { version = "0.3", default-features = false, features = ["formatting", "macros"] }
+
+[profile.dev]
+incremental = true
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

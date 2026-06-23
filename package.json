@@ -1,0 +1,38 @@
+{
+  "name": "juno",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "tauri": "tauri",
+    "dev:tauri": "tauri dev",
+    "build:tauri": "tauri build",
+    "build:tauri:debug": "tauri build --debug",
+    "install:local": "bun run build:tauri:debug && rm -rf /Applications/Juno.app && cp -R src-tauri/target/debug/bundle/macos/Juno.app /Applications/ && /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/Support/lsregister -f /Applications/Juno.app && echo '✓ Juno installed to /Applications'"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.10.3",
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/language": "^6.12.3",
+    "@codemirror/lint": "^6.9.5",
+    "@codemirror/search": "^6.7.0",
+    "@codemirror/state": "^6.6.0",
+    "@codemirror/view": "^6.41.1",
+    "@tauri-apps/api": "^2.10.1",
+    "@tauri-apps/plugin-fs": "^2.5.0",
+    "@tauri-apps/plugin-store": "^2.4.2",
+    "lucide-solid": "^1.11.0",
+    "solid-js": "^1.9.12",
+    "tinykeys": "^3.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.2.4",
+    "@tauri-apps/cli": "^2.10.1",
+    "tailwindcss": "^4.2.4",
+    "typescript": "^5.0.0",
+    "vite": "^6.0.0",
+    "vite-plugin-solid": "^2.11.12"
+  }
+}

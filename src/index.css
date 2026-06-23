@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/* Box model reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+#root {
+    height: 100%;
+}
+
+/* Font weight custom properties (Q17 — Linux WebKitGTK adds ~100 to weights) */
+:root {
+    --fw-normal: 400;
+    --fw-medium: 500;
+    --fw-semibold: 600;
+    --fw-bold: 700;
+    --font-system: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+                   "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Linux compensation: declare weights 100 lower */
+[data-platform="linux"] {
+    --fw-normal: 300;
+    --fw-medium: 400;
+    --fw-semibold: 500;
+    --fw-bold: 600;
+}
+
+body {
+    font-family: var(--font-system);
+    font-weight: var(--fw-normal);
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--text-primary);
+    background: var(--bg-base);
+}
+
+.font-normal   { font-weight: var(--fw-normal) !important; }
+.font-medium   { font-weight: var(--fw-medium) !important; }
+.font-semibold { font-weight: var(--fw-semibold) !important; }
+.font-bold     { font-weight: var(--fw-bold) !important; }
+
+/* Workspace grid driven by tab count (Phase 3 sets data-tabs dynamically).
+   2-up side-by-side; 3-up uses 2×2 with the third tab spanning the bottom row;
+   4-up is a 2×2 quarters layout. */
+.workspace[data-tabs="1"] { display: grid; grid-template-columns: 1fr; grid-template-rows: 1fr; }
+.workspace[data-tabs="2"] { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; }
+.workspace[data-tabs="3"] { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.workspace[data-tabs="3"] > *:nth-child(3) { grid-column: span 2; }
+.workspace[data-tabs="4"] { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+
+/* Phase 3 — workspace gap (4px between split panels per UI-SPEC §Workspace) */
+.workspace { gap: 4px; }
+
+/* === Phase 2: Palette tokens (D-29) ======================================= */
+
+/*
+ * Default = DARK. Light mode is opt-in via OS appearance setting (prefers-color-scheme: light).
+ * The "leather-bound terminal" identity reads better dark. This supersedes D-28's
+ * media-only behavior — dark is now the brand default and light is the variant.
+ */
+:root {
+  /* Dark surfaces — saturated warm brown */
+  --bg-base:      #14090A;   /* near-black warm — page background */
+  --bg-elevated:  #261812;   /* dark brown — cards, editors, sections */
+  --bg-raised:    #3A2617;   /* warm brown — hover rows, selected */
+  --border:       #56391F;   /* visible warm brown — dividers, input outlines */
+  /* Text */
+  --text-primary: #F0E6D8;   /* warm ivory — main text */
+  --text-muted:   #9A8266;   /* warm muted brown — secondary labels */
+  /* Accent */
+  --accent:       #DC2626;   /* red — Send button, focus rings */
+  --accent-hover: #EF4444;
+  /* Semantic */
+  --success:      #65A30D;
+  --warn:         #F59E0B;
+  --danger:       #EF4444;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    /* Light variant — deeper tan/brown (richer than the original ivory). */
+    --bg-base:      #C9B290;
+    --bg-elevated:  #B89A72;
+    --bg-raised:    #A18358;
+    --border:       #7A5E3C;
+    --text-primary: #1A0F06;
+    --text-muted:   #4D3820;
+    --accent:       #B91C1C;
+    --accent-hover: #991B1B;
+    --success:      #4D7C0F;
+    --warn:         #D97706;
+    --danger:       #DC2626;
+  }
+}
+
+/* @theme inline: registers vars as Tailwind named utilities.
+   bg-bg-elevated, text-text-primary, border-border, bg-accent etc. */
+@theme inline {
+  --color-bg-base:      var(--bg-base);
+  --color-bg-elevated:  var(--bg-elevated);
+  --color-bg-raised:    var(--bg-raised);
+  --color-border:       var(--border);
+  --color-text-primary: var(--text-primary);
+  --color-text-muted:   var(--text-muted);
+  --color-accent:       var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-success:      var(--success);
+  --color-warn:         var(--warn);
+  --color-danger:       var(--danger);
+}
+
+/* CodeMirror host container — fills parent; CM6 handles internal scroll. */
+.cm-host {
+  height: 100%;
+  overflow: hidden;
+}
+/* ========================================================================== */
